@@ -127,6 +127,40 @@ canvas {
   color: #8b919a;
 }
 
+.insecure-context-note {
+  margin-top: 1.25rem;
+  padding: 0.75rem 1rem;
+  border-radius: 8px;
+  border: 1px solid #b45309;
+  background: rgba(180, 83, 9, 0.15);
+  color: #fdba74;
+  font-size: 0.88rem;
+  line-height: 1.45;
+}
+
+.webgl-error-lead,
+.webgl-error-fix {
+  margin: 0.85rem 0;
+  font-size: 0.95rem;
+  color: #c4c7ce;
+  line-height: 1.55;
+  text-align: left;
+  max-width: 32rem;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.webgl-error-fix {
+  color: #a5d4fc;
+}
+
+.webgl-error-url {
+  margin-top: 1rem;
+  font-size: 0.8rem;
+  color: #8b919a;
+  word-break: break-all;
+}
+
 kbd {
   display: inline-block;
   padding: 0.15rem 0.45rem;
