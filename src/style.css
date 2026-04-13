@@ -1,0 +1,211 @@
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  overflow: hidden;
+  width: 100%;
+  height: 100%;
+  font-family: "JetBrains Mono", "SF Mono", ui-monospace, monospace;
+  background: #0a0c10;
+  color: #e8eaed;
+}
+
+canvas {
+  display: block;
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+}
+
+#blocker {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(ellipse at center, #1a2332 0%, #0a0c10 70%);
+  z-index: 100;
+  cursor: pointer;
+  pointer-events: auto;
+}
+
+/* Let clicks hit #blocker itself so requestPointerLock(blocker) matches event.target (required by some browsers). */
+#blocker * {
+  pointer-events: none;
+}
+
+#instructions {
+  max-width: 36rem;
+  padding: 2rem;
+  text-align: center;
+  line-height: 1.6;
+}
+
+@keyframes title-enter {
+  from {
+    opacity: 0;
+    transform: translateY(-0.65rem) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes title-shimmer {
+ 0% {
+    background-position: 0% 50%;
+  }
+  100% {
+    background-position: 200% 50%;
+  }
+}
+
+@keyframes title-glow-pulse {
+  0%,
+  100% {
+    filter: drop-shadow(0 0 6px rgba(125, 211, 252, 0.4));
+  }
+  50% {
+    filter:
+      drop-shadow(0 0 14px rgba(125, 211, 252, 0.85))
+      drop-shadow(0 0 28px rgba(14, 165, 233, 0.35));
+  }
+}
+
+.game-title {
+  margin: 0 0 1rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  font-size: clamp(1.85rem, 5.5vw, 2.5rem);
+  line-height: 1.15;
+  background: linear-gradient(
+    102deg,
+    #0ea5e9 0%,
+    #38bdf8 18%,
+    #7dd3fc 35%,
+    #f0f9ff 48%,
+    #7dd3fc 58%,
+    #38bdf8 78%,
+    #0284c7 100%
+  );
+  background-size: 220% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation:
+    title-enter 0.75s cubic-bezier(0.22, 1, 0.36, 1) forwards,
+    title-shimmer 5.5s linear infinite 0.75s,
+    title-glow-pulse 2.8s ease-in-out infinite 0.4s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .game-title {
+    animation: title-enter 0.35s ease forwards;
+    background: none;
+    background-size: auto;
+    -webkit-background-clip: unset;
+    background-clip: unset;
+    color: #7dd3fc;
+    filter: none;
+  }
+}
+
+#instructions p {
+  margin: 0.75rem 0;
+  font-size: 0.95rem;
+  color: #c4c7ce;
+}
+
+#instructions .hint {
+  font-size: 0.85rem;
+  color: #8b919a;
+}
+
+kbd {
+  display: inline-block;
+  padding: 0.15rem 0.45rem;
+  margin: 0 0.1rem;
+  border-radius: 4px;
+  border: 1px solid #3d4450;
+  background: #151922;
+  font-size: 0.8rem;
+}
+
+#hud {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 5;
+}
+
+.hud-row {
+  position: absolute;
+  top: 1rem;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 2rem;
+  font-size: 0.9rem;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.8);
+}
+
+.crosshair {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 4px;
+  height: 4px;
+  margin: -2px 0 0 -2px;
+  background: rgba(255, 255, 255, 0.85);
+  border-radius: 50%;
+  box-shadow: 0 0 6px rgba(125, 211, 252, 0.6);
+}
+
+.crosshair::before,
+.crosshair::after {
+  content: "";
+  position: absolute;
+  background: rgba(255, 255, 255, 0.35);
+}
+
+.crosshair::before {
+  left: 50%;
+  top: -10px;
+  width: 1px;
+  height: 8px;
+  margin-left: -0.5px;
+}
+
+.crosshair::after {
+  left: 50%;
+  bottom: -10px;
+  width: 1px;
+  height: 8px;
+  margin-left: -0.5px;
+}
+
+.message {
+  position: absolute;
+  left: 50%;
+  top: 38%;
+  transform: translate(-50%, -50%);
+  font-size: 1.35rem;
+  font-weight: 600;
+  text-align: center;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.9);
+  color: #fef08a;
+}
+
+.message.lose {
+  color: #fca5a5;
+}
+
+.message.win {
+  color: #86efac;
+}

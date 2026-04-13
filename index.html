@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Muzzle Flash</title>
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <div id="blocker">
+      <div id="instructions">
+        <h1 class="game-title">Muzzle Flash</h1>
+        <p>Click or <kbd>Space</kbd> to play</p>
+        <p><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> or arrow keys move · Mouse look · <kbd>Shift</kbd> jump · <kbd>Space</kbd> or <kbd>LMB</kbd> shoot · <kbd>R</kbd> restart after round</p>
+        <p class="hint">Eliminate all targets. They drain your health when close.</p>
+      </div>
+    </div>
+    <div id="hud" hidden>
+      <div class="hud-row">
+        <span id="health">Health: 100</span>
+        <span id="enemies">Targets: 0</span>
+      </div>
+      <div class="crosshair" aria-hidden="true"></div>
+      <div id="message" class="message" hidden></div>
+    </div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
